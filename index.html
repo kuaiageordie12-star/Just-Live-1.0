@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Just Live</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000000"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Allerta+Stencil&display=swap" rel="stylesheet">
+<style>
+:root{--bl:#0b2a6f;--rd:#d01a22;--or:#d2691e}
+*{box-sizing:border-box;touch-action:manipulation;-webkit-text-size-adjust:100%}
+html,body{height:100%;margin:0;background:#000;color:#e8ecf5;font:19px/1.45 "Helvetica Neue",Arial,sans-serif}
+body{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+[hidden]{display:none!important}
+.logo{font:400 22vw/1 "Allerta Stencil",Impact,sans-serif;margin:0;white-space:nowrap}
+.logo.sm{font-size:40px;text-align:center;padding:6px}
+.logo b{font-weight:400}
+.j{color:#0b2a8f;text-shadow:1px 1px #071a52,2px 2px #071a52,3px 3px #05123d,4px 4px #05123d,5px 5px 6px #000}
+.l{color:#a30d12;text-shadow:1px 1px #6e080c,2px 2px #6e080c,3px 3px #4a0508,4px 4px #4a0508,0 0 12px rgba(255,255,255,.9),0 0 26px rgba(255,255,255,.55)}
+.sm .j,.sm .l{text-shadow:1px 1px #000,2px 2px #000,0 0 8px rgba(255,255,255,.4)}
+#splash{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;z-index:9}
+#splash .logo{animation:sp 4.2s forwards}
+@keyframes sp{0%{transform:scale(.2);opacity:0}8%{transform:scale(1.3);opacity:1}14%{transform:scale(.85)}20%{transform:scale(1.12)}26%{transform:scale(.96)}32%{transform:scale(1)}100%{transform:scale(1);opacity:0}}
+#app{display:flex;flex-direction:column;height:100%}
+main{flex:1;overflow:auto;padding:12px 14px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px}nav .mode{padding:18px 2px;font-size:16px}
+.help p,.help li{margin:8px 0}.help ol,.help ul{padding-left:24px;margin:6px 0}.help b{color:#fff}
+.mode{position:relative;overflow:hidden;background:var(--bl);color:var(--rd);border:0;border-radius:16px;padding:18px 10px;min-height:60px;text-align:center;cursor:pointer;font:inherit;font-size:19px;font-weight:700}
+.mode.on{outline:2px solid var(--rd)}
+.sp{position:absolute;width:90px;height:90px;margin:-45px;border-radius:50%;background:radial-gradient(#ffa032,#d2691e 40%,transparent 70%);animation:sk .5s forwards;pointer-events:none}
+@keyframes sk{from{transform:scale(0);opacity:1}to{transform:scale(2.2);opacity:0}}
+input[type=file]{width:100%;background:#050f2a;color:#fff;border:1px solid var(--bl);border-radius:12px;padding:16px;font:inherit;font-size:17px}
+input[type=range]{width:100%;min-height:48px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.bar .mode{flex:1 1 40%}
+h3{color:var(--rd);font-size:24px;margin:18px 0 8px}.hint{color:#9aa6c4}
+video{width:100%;border-radius:12px;background:#0a0f20;margin:8px 0}
+.meter{height:14px;background:#0a1330;border-radius:8px;overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0c7a3b,#d2691e,#d01a22)}
+#badge{font-weight:700;font-size:22px;color:#e8ecf5}.dot{color:var(--rd)}
+.row{margin:14px 0;padding:12px;background:#0a1330;border-radius:14px}.row .bar{margin:8px 0 0}
+</style></head><body>
+<div id="splash"><h1 class="logo"><b class="j">Just</b> <b class="l">Live</b></h1></div>
+<div id="app">
+<h1 class="logo sm"><b class="j">Just</b> <b class="l">Live</b></h1>
+<main>
+<p id="msg" class="hint"></p>
+<section id="studio">
+ <h3 id="st">Radio live</h3>
+ <video id="prev" muted autoplay playsinline hidden></video>
+ <div id="badge" class="hint">Not live</div>
+ <div class="meter"><i id="mt"></i></div>
+ <div class="bar"><button class="mode" id="lg">● Go Live</button><button class="mode" id="lr" hidden>⏺ Record</button></div>
+ <h3>Microphone</h3>
+ <div class="bar"><button class="mode" id="mm">Mic on</button></div>
+ <input type="range" id="mv" min="0" max="2" step=".05" value="1" aria-label="Mic volume">
+ <h3>Beat or music</h3>
+ <input type="file" id="bf" accept="audio/*">
+ <div class="bar"><button class="mode" id="bp">▶ Play beat</button></div>
+ <input type="range" id="bv" min="0" max="1" step=".05" value=".7" aria-label="Beat volume">
+ <p class="hint">Use headphones while live so the beat does not feed back into your mic.</p>
+</section>
+<section id="saved" hidden><h3>Saved lives</h3><div id="recs"></div></section>
+<section id="help" class="help" hidden><h3>How to use Just Live</h3>
+<p><b>Pick a mode</b> at the bottom. <b>Radio</b> goes live with sound only. <b>TV</b> goes live with sound and your camera.</p>
+<h3>Go live</h3><ol><li>Tap Radio or TV.</li><li>Tap <b>Go Live</b> and allow the microphone (and camera for TV).</li><li>The LIVE badge shows your time, and the bar moves when it hears your voice.</li><li>Tap <b>End Live</b> when you are done.</li></ol>
+<h3>Record</h3><ol><li>While you are live, tap <b>Record</b>.</li><li>Tap <b>Stop recording</b> to save it.</li><li>Open <b>Saved</b> to find it.</li></ol>
+<h3>Add a beat</h3><ol><li>Under Beat or music, tap the file box and choose a song or beat from your phone.</li><li>Tap <b>Play beat</b>. It loops until you pause it.</li><li>Use the sliders to set the beat and mic volume. Your recording includes the beat.</li></ol>
+<h3>Saved lives</h3><ul><li><b>Play</b> to watch or listen again.</li><li><b>Save to files</b> to keep a copy in your phone downloads.</li><li><b>Delete</b> to remove it from the app.</li></ul>
+<h3>Tips</h3><ul><li>Use headphones so the beat does not feed back into your mic.</li><li>Tap <b>Mic on</b> to mute and unmute yourself.</li><li>Finish your live before switching modes.</li><li>Nobody else can watch your live in this version, and there are no comments.</li></ul></section>
+</main>
+<nav><button class="mode" data-m="radio">Radio</button><button class="mode" data-m="tv">TV</button><button class="mode" data-m="saved">Saved</button><button class="mode" data-m="help">How to</button></nav>
+</div>
+<script>
+const $=s=>document.querySelector(s),E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let mode="radio",live=false,mic=null,ac=null,dest=null,mg=null,an=null,out=null,rec=null,bt=null,t0=0,tm=0,wl=null,raf=0;
+const msg=t=>$("#msg").textContent=t||"";
+document.addEventListener("pointerdown",e=>{const m=e.target.closest(".mode");if(!m)return;const r=m.getBoundingClientRect(),s=E("span","sp");s.style.left=e.clientX-r.left+"px";s.style.top=e.clientY-r.top+"px";m.appendChild(s);setTimeout(()=>s.remove(),500)});
+["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
+document.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+let _t=0;document.addEventListener("touchend",e=>{const n=Date.now();if(n-_t<300)e.preventDefault();_t=n},{passive:false});
+setTimeout(()=>$("#splash").remove(),4300);
+
+function show(m){if(live&&m!==mode){msg("End your live first.");return}msg();mode=m;$("#studio").hidden=m==="saved"||m==="help";$("#saved").hidden=m!=="saved";$("#help").hidden=m!=="help";
+ document.querySelectorAll("nav .mode").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
+ if(m==="saved")drawRecs();else if(m!=="help")$("#st").textContent=m==="tv"?"TV live (video)":"Radio live (audio)"}
+document.querySelectorAll("nav .mode").forEach(b=>b.onclick=()=>show(b.dataset.m));
+
+function wire(){if(ac&&bt&&!bt._w){const s=ac.createMediaElementSource(bt);s.connect(dest);s.connect(an);s.connect(ac.destination);bt._w=1}}
+$("#bf").onchange=e=>{const f=e.target.files[0];if(!f)return;bt&&bt.pause();bt=new Audio(URL.createObjectURL(f));bt.loop=true;bt.volume=+$("#bv").value;$("#bp").textContent="▶ Play beat";wire()};
+$("#bp").onclick=()=>{if(!bt){msg("Pick a beat from your files first.");return}if(bt.paused){bt.play();$("#bp").textContent="⏸ Pause beat"}else{bt.pause();$("#bp").textContent="▶ Play beat"}};
+$("#bv").oninput=e=>{if(bt)bt.volume=+e.target.value};
+$("#mv").oninput=e=>{if(mg)mg.gain.value=+e.target.value};
+$("#mm").onclick=()=>{const t=mic&&mic.getAudioTracks()[0];if(!t)return;t.enabled=!t.enabled;$("#mm").textContent=t.enabled?"Mic on":"Mic off"};
+
+async function go(){if(live){stop();return}msg();const v=mode==="tv";
+ try{mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:v?{facingMode:"user"}:false})}
+ catch(e){msg("Please allow microphone"+(v?" and camera":"")+" access.");return}
+ ac=new AudioContext();dest=ac.createMediaStreamDestination();mg=ac.createGain();mg.gain.value=+$("#mv").value;an=ac.createAnalyser();
+ ac.createMediaStreamSource(new MediaStream(mic.getAudioTracks())).connect(mg);mg.connect(dest);mg.connect(an);wire();
+ out=new MediaStream([...dest.stream.getAudioTracks(),...mic.getVideoTracks()]);
+ if(v){$("#prev").srcObject=new MediaStream(mic.getVideoTracks());$("#prev").hidden=false}
+ live=true;t0=Date.now();$("#lg").textContent="■ End Live";$("#lr").hidden=false;$("#mm").textContent="Mic on";
+ tm=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000),p=n=>String(n).padStart(2,"0");$("#badge").innerHTML='<span class="dot">●</span> LIVE '+p(Math.floor(s/60))+":"+p(s%60)},500);
+ const d=new Uint8Array(an.fftSize);(function f(){if(!live)return;an.getByteTimeDomainData(d);let m=0;for(const x of d)m=Math.max(m,Math.abs(x-128));$("#mt").style.width=Math.min(100,m/128*140)+"%";raf=requestAnimationFrame(f)})();
+ try{wl=await navigator.wakeLock.request("screen")}catch(e){}}
+function stop(){rec&&rec.stop();live=false;clearInterval(tm);cancelAnimationFrame(raf);mic&&mic.getTracks().forEach(t=>t.stop());ac&&ac.close();if(bt&&bt._w){bt.pause();bt=null;$("#bp").textContent="▶ Play beat"}
+ ac=null;mic=null;wl&&wl.release().catch(()=>{});$("#lg").textContent="● Go Live";$("#lr").hidden=true;$("#prev").hidden=true;$("#prev").srcObject=null;$("#badge").textContent="Not live";$("#mt").style.width="0"}
+$("#lg").onclick=go;
+$("#lr").onclick=()=>{if(rec){rec.stop();return}const ch=[],v=out.getVideoTracks().length>0;rec=new MediaRecorder(out);rec.ondataavailable=e=>e.data.size&&ch.push(e.data);$("#lr").textContent="⏹ Stop recording";
+ rec.onstop=async()=>{const b=new Blob(ch,{type:rec.mimeType}),n="just-live-"+new Date().toISOString().slice(0,16).replace(/[:T]/g,"-")+(v?".webm":".weba");rec=null;$("#lr").textContent="⏺ Record";await put({id:Date.now(),n,b,v});msg("Recording saved in the Saved tab.")};rec.start(1000)};
+
+const idb=new Promise(r=>{try{const q=indexedDB.open("jl",1);q.onupgradeneeded=()=>q.result.createObjectStore("r",{keyPath:"id"});q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
+async function put(o){const d=await idb;d&&d.transaction("r","readwrite").objectStore("r").put(o)}
+async function drawRecs(){const d=await idb,b=$("#recs");b.replaceChildren();if(!d)return;
+ d.transaction("r").objectStore("r").getAll().onsuccess=e=>{const a=e.target.result.sort((x,y)=>y.id-x.id);
+  if(!a.length)b.append(E("p","hint","Nothing saved yet. Go live and tap Record."));
+  a.forEach(o=>{const r=E("div","row");r.append(E("div",0,o.n+" · "+(o.b.size/1048576).toFixed(1)+" MB"));const bar=E("div","bar"),p=E("button","mode","Play"),s=E("button","mode","Save to files"),x=E("button","mode","Delete");
+   p.onclick=()=>{const m=E(o.v?"video":"audio");m.controls=true;m.playsInline=true;m.src=URL.createObjectURL(o.b);r.append(m);m.play();p.hidden=true};
+   s.onclick=()=>{const a=E("a");a.href=URL.createObjectURL(o.b);a.download=o.n;a.click()};
+   x.onclick=async()=>{const d=await idb;d.transaction("r","readwrite").objectStore("r").delete(o.id).onsuccess=drawRecs};
+   bar.append(p,s,x);r.append(bar);b.append(r)})}}
+show("radio");
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
